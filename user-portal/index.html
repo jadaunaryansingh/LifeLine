@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="LifeLine – Real-Time Emergency Healthcare Network. Find hospitals, blood donors, and ambulances instantly." />
+  <title>LifeLine – Emergency Healthcare for Everyone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- PARTICLE BACKGROUND -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <span class="logo-icon">✚</span>
+        <span class="logo-text">LifeLine</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#hospitals">Find Hospitals</a></li>
+        <li><a href="#ambulance">Ambulance</a></li>
+        <li><a href="#blood">Blood Request</a></li>
+        <li><a href="#feed">Live Feed</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#sos" class="nav-sos">🚨 SOS</a>
+        <button class="btn-profile" id="profileBtn">👤 Profile</button>
+      </div>
+      <button class="hamburger" id="hamburger">☰</button>
+    </div>
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home" onclick="closeMobile()">Home</a>
+      <a href="#hospitals" onclick="closeMobile()">Find Hospitals</a>
+      <a href="#ambulance" onclick="closeMobile()">Ambulance</a>
+      <a href="#blood" onclick="closeMobile()">Blood Request</a>
+      <a href="#feed" onclick="closeMobile()">Live Feed</a>
+      <a href="#sos" onclick="closeMobile()" class="mobile-sos">🚨 Emergency SOS</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="home">
+    <div class="hero-bg-gradient"></div>
+    <div class="floating-icons-bg">
+      <span class="fi fi-1">🏥</span>
+      <span class="fi fi-2">🚑</span>
+      <span class="fi fi-3">💧</span>
+      <span class="fi fi-4">❤️</span>
+      <span class="fi fi-5">🩺</span>
+      <span class="fi fi-6">💊</span>
+      <span class="fi fi-7">🔬</span>
+      <span class="fi fi-8">🏥</span>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span> Live Emergency Network Active
+        </div>
+        <h1 class="hero-title">
+          LifeLine –<br />
+          <span class="gradient-text">Real-Time Emergency</span><br />
+          Healthcare Network
+        </h1>
+        <p class="hero-sub">
+          Find hospitals, blood donors, and ambulances instantly.
+          One platform. Every emergency. 24/7.
+        </p>
+        <div class="hero-cta">
+          <button class="btn-primary" onclick="ripple(event); scrollTo('hospitals')">
+            <span>🏥 Find Hospitals</span>
+          </button>
+          <button class="btn-danger" onclick="ripple(event); scrollTo('sos')">
+            <span>🚨 Emergency SOS</span>
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="counter" data-target="12400">0</span><small>Hospitals Listed</small></div>
+          <div class="stat"><span class="counter" data-target="98600">0</span><small>Blood Donors</small></div>
+          <div class="stat"><span class="counter" data-target="5200">0</span><small>Ambulances</small></div>
+          <div class="stat"><span class="counter" data-target="99">0</span>%<small>Uptime</small></div>
+        </div>
+      </div>
+
+      <div class="hero-nurse">
+        <div class="nurse-glow"></div>
+        <div class="nurse-ring nurse-ring-1"></div>
+        <div class="nurse-ring nurse-ring-2"></div>
+        <img src="nurse.png" alt="AI Healthcare Assistant" class="nurse-img"
+          onerror="this.style.display='none'; document.querySelector('.nurse-fallback').style.display='flex';" />
+        <div class="nurse-fallback">
+          <div class="nurse-avatar-svg">
+            <div class="avatar-body">
+              <div class="avatar-head">
+                <div class="avatar-face">
+                  <div class="avatar-eyes"><span class="eye"></span><span class="eye"></span></div>
+                  <span class="avatar-smile"></span>
+                </div>
+                <div class="avatar-hat">✚</div>
+              </div>
+              <div class="avatar-torso">
+                <div class="stethoscope">🩺</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="nurse-holo-card">
+          <span class="holo-dot"></span> AI Assistant Online
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-arrow"></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ===== QUICK ACCESS TILES ===== -->
+  <section id="quick-access">
+    <div class="quick-grid">
+      <a href="#hospitals" class="quick-tile reveal" data-delay="0">
+        <span class="qt-icon">🏥</span>
+        <span class="qt-label">Find Hospitals</span>
+        <span class="qt-sub">Beds · ICU · Oxygen</span>
+      </a>
+      <a href="#sos" class="quick-tile quick-tile-sos reveal" data-delay="80">
+        <span class="qt-icon">🚨</span>
+        <span class="qt-label">Emergency SOS</span>
+        <span class="qt-sub">One-tap dispatch</span>
+      </a>
+      <a href="#ambulance" class="quick-tile reveal" data-delay="160">
+        <span class="qt-icon">🚑</span>
+        <span class="qt-label">Ambulance</span>
+        <span class="qt-sub">Nearest pickup</span>
+      </a>
+      <a href="#blood" class="quick-tile reveal" data-delay="240">
+        <span class="qt-icon">💧</span>
+        <span class="qt-label">Blood Request</span>
+        <span class="qt-sub">Find donors fast</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== FIND HOSPITALS ===== -->
+  <section id="hospitals">
+    <div class="section-header">
+      <span class="section-tag">Hospital Finder</span>
+      <h2>Find Nearby Hospitals</h2>
+      <p>Real-time bed availability, ICU, oxygen &amp; ventilator status.</p>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar reveal">
+      <input type="text" id="hospitalSearch" class="search-input"
+        placeholder="🔍  Search by hospital name, area or city…" />
+      <button class="search-btn" onclick="ripple(event)">Search</button>
+      <button class="locate-btn" onclick="ripple(event)">📍 Use My Location</button>
+    </div>
+
+    <!-- Filter pills -->
+    <div class="filter-pills reveal" data-delay="80">
+      <button class="pill active" onclick="setFilter(this,'all')">All</button>
+      <button class="pill" onclick="setFilter(this,'available')">✅ Available Beds</button>
+      <button class="pill" onclick="setFilter(this,'icu')">🫀 ICU</button>
+      <button class="pill" onclick="setFilter(this,'oxygen')">🫧 Oxygen</button>
+      <button class="pill" onclick="setFilter(this,'ventilator')">💨 Ventilator</button>
+    </div>
+
+    <!-- Hospital Cards -->
+    <div class="hospital-grid" id="hospitalGrid"></div>
+  </section>
+
+  <!-- ===== MAP SECTION ===== -->
+  <section id="map">
+    <div class="section-header">
+      <span class="section-tag">Live Map</span>
+      <h2>Hospital Capacity Map</h2>
+      <p>Color-coded real-time bed availability near you.</p>
+    </div>
+    <div class="map-container reveal">
+      <div class="map-legend">
+        <span class="legend-item green">● Available</span>
+        <span class="legend-item yellow">● Limited</span>
+        <span class="legend-item red">● Full</span>
+      </div>
+      <div class="map-grid" id="mapGrid"></div>
+      <div class="map-stats-bar">
+        <div class="ms"><span class="ms-num green-t">247</span><small>Available</small></div>
+        <div class="ms"><span class="ms-num yellow-t">89</span><small>Limited</small></div>
+        <div class="ms"><span class="ms-num red-t">34</span><small>Full</small></div>
+        <div class="ms"><span class="ms-num">12,400</span><small>Total Beds</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EMERGENCY SOS ===== -->
+  <section id="sos">
+    <div class="sos-container reveal">
+      <div class="sos-left">
+        <span class="section-tag">Emergency SOS</span>
+        <h2>Need Help Right Now?</h2>
+        <p>Press the SOS button to instantly alert emergency services, share your live location, and notify your
+          emergency contacts — all in one tap.</p>
+        <ul class="sos-features">
+          <li><span class="sos-feature-icon">📍</span> Shares your GPS location instantly</li>
+          <li><span class="sos-feature-icon">🚑</span> Dispatches nearest ambulance</li>
+          <li><span class="sos-feature-icon">📲</span> Alerts your emergency contacts</li>
+          <li><span class="sos-feature-icon">🏥</span> Notifies nearest hospitals</li>
+        </ul>
+      </div>
+      <div class="sos-right">
+        <div class="sos-pulse-rings">
+          <div class="sos-ring r1"></div>
+          <div class="sos-ring r2"></div>
+          <div class="sos-ring r3"></div>
+        </div>
+        <button class="sos-btn" id="sosBtn" onclick="triggerSOS()">
+          <span class="sos-btn-icon">🆘</span>
+          <span class="sos-btn-label">EMERGENCY<br />SOS</span>
+        </button>
+        <p class="sos-hint">Hold for 2 seconds to activate</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AMBULANCE ===== -->
+  <section id="ambulance">
+    <div class="section-header">
+      <span class="section-tag">Ambulance</span>
+      <h2>Request an Ambulance</h2>
+      <p>Find the nearest available ambulance and get emergency pickup.</p>
+    </div>
+    <div class="ambulance-grid" id="ambulanceGrid"></div>
+  </section>
+
+  <!-- ===== BLOOD REQUEST ===== -->
+  <section id="blood">
+    <div class="section-header">
+      <span class="section-tag">Blood Network</span>
+      <h2>Request Blood</h2>
+      <p>Find verified donors near you by blood group. Select your need below.</p>
+    </div>
+
+    <div class="blood-request-bar reveal">
+      <div class="blood-group-picker" id="bloodGroupPicker">
+        <button class="bg-btn active" data-group="all">All</button>
+        <button class="bg-btn" data-group="A+">A+</button>
+        <button class="bg-btn" data-group="A−">A−</button>
+        <button class="bg-btn" data-group="B+">B+</button>
+        <button class="bg-btn" data-group="B−">B−</button>
+        <button class="bg-btn" data-group="AB+">AB+</button>
+        <button class="bg-btn" data-group="AB−">AB−</button>
+        <button class="bg-btn" data-group="O+">O+</button>
+        <button class="bg-btn" data-group="O−">O−</button>
+      </div>
+      <button class="btn-primary" style="padding:12px 28px" onclick="ripple(event)">
+        <span>💧 Request Blood Now</span>
+      </button>
+    </div>
+
+    <div class="donors-grid" id="donorsGrid"></div>
+  </section>
+
+  <!-- ===== EMERGENCY FEED ===== -->
+  <section id="feed">
+    <div class="section-header">
+      <span class="section-tag">Live Feed</span>
+      <h2>Emergency Requests Near You</h2>
+      <p>Real-time alerts from people needing help in your area.</p>
+    </div>
+    <div class="feed-container">
+      <div class="feed-scroll-wrapper">
+        <div class="feed-scroll" id="feedScroll"></div>
+      </div>
+      <div class="feed-overlay-top"></div>
+      <div class="feed-overlay-bottom"></div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="footer">
+    <canvas id="heartbeatCanvas"></canvas>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:12px">
+          <span class="logo-icon">✚</span>
+          <span class="logo-text">LifeLine</span>
+        </div>
+        <p>Your emergency healthcare companion. Available 24/7 — because every second counts.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn">𝕏</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">f</a>
+          <a href="#" class="social-btn">▶</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>For You</h4>
+        <a href="#hospitals">Find Hospitals</a>
+        <a href="#sos">Emergency SOS</a>
+        <a href="#ambulance">Ambulance</a>
+        <a href="#blood">Blood Request</a>
+        <a href="#feed">Live Feed</a>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <a href="#">How It Works</a>
+        <a href="#">FAQs</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Emergency Hotline</h4>
+        <div class="hotline">
+          <span class="pulse-dot red"></span>
+          <a href="tel:112" class="hotline-num">112</a>
+        </div>
+        <p>📧 help@lifeline.health</p>
+        <p>📍 New Delhi, India</p>
+        <p style="margin-top:12px; font-size:12px; opacity:0.5;">Available 24 hours · 7 days a week</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 LifeLine Technologies Pvt. Ltd. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Accessibility</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SOS Toast -->
+  <div class="sos-toast" id="sosToast">
+    <span class="toast-icon">🚨</span>
+    <div class="toast-body">
+      <strong>SOS Activated!</strong>
+      <p>Dispatching ambulance · Alerting contacts · Notifying hospitals…</p>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-avatar">👤</div>
+      <h3 class="modal-name">Guest User</h3>
+      <p class="modal-sub">Sign in to save your emergency profile</p>
+      <button class="btn-primary" style="width:100%;margin-top:16px" onclick="ripple(event)"><span>🔐 Sign In /
+          Register</span></button>
+      <div class="profile-fields">
+        <div class="profile-field"><span>🩸 Blood Group</span><span class="pf-val">Not set</span></div>
+        <div class="profile-field"><span>📍 Location</span><span class="pf-val">Not set</span></div>
+        <div class="profile-field"><span>📲 Emergency Contact</span><span class="pf-val">Not set</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+
+</html>

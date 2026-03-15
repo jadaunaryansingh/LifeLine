@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LifeLine – Admin Portal</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-cross">✚</span>
+            <div>
+                <div class="logo-title">LifeLine</div>
+                <div class="logo-sub">Admin Control Center</div>
+            </div>
+        </div>
+
+        <div class="sidebar-section-label">Overview</div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" onclick="show('overview',this)">
+                <span class="nav-icon">📊</span><span>System Overview</span>
+            </a>
+            <a href="#" class="nav-item" onclick="show('analytics',this)">
+                <span class="nav-icon">📈</span><span>Analytics</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-section-label">Management</div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item" onclick="show('hospitals',this)">
+                <span class="nav-icon">🏥</span><span>All Hospitals</span>
+                <span class="nav-count">370</span>
+            </a>
+            <a href="#" class="nav-item" onclick="show('users',this)">
+                <span class="nav-icon">👤</span><span>Users</span>
+                <span class="nav-count">1.2M</span>
+            </a>
+            <a href="#" class="nav-item" onclick="show('requests',this)">
+                <span class="nav-icon">🚨</span><span>Emergency Requests</span>
+                <span class="nav-badge" id="reqBadge">12</span>
+            </a>
+            <a href="#" class="nav-item" onclick="show('ambulances',this)">
+                <span class="nav-icon">🚑</span><span>Ambulances</span>
+                <span class="nav-count">5.2K</span>
+            </a>
+            <a href="#" class="nav-item" onclick="show('donors',this)">
+                <span class="nav-icon">💧</span><span>Blood Donors</span>
+                <span class="nav-count">98K</span>
+            </a>
+            <a href="#" class="nav-item" onclick="show('volunteers',this)">
+                <span class="nav-icon">🤝</span><span>Volunteers</span>
+                <span class="nav-count">24K</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-section-label">Government</div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item" onclick="show('gov',this)">
+                <span class="nav-icon">🏛️</span><span>Gov. Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" onclick="show('zones',this)">
+                <span class="nav-icon">🗺️</span><span>Zone Map</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-section-label">System</div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item" onclick="show('logs',this)">
+                <span class="nav-icon">📋</span><span>System Logs</span>
+            </a>
+            <a href="#" class="nav-item" onclick="show('settings',this)">
+                <span class="nav-icon">⚙️</span><span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-status">
+            <span class="status-dot"></span>
+            <span>All Systems Operational</span>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main-wrap" id="mainWrap">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+                <div id="topTitle" class="topbar-title">System Overview</div>
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-time" id="clock"></div>
+                <div class="search-mini"><input type="text" placeholder="🔍 Search…" /></div>
+                <div class="alert-bell" title="12 active alerts">🔔<span class="bell-dot"></span></div>
+                <div class="user-chip">🛡️ Super Admin</div>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <!-- ========= OVERVIEW ========= -->
+            <section id="sec-overview" class="section active">
+
+                <!-- KPI ROW -->
+                <div class="kpi-grid">
+                    <div class="kpi-card kpi-blue">
+                        <div class="kpi-icon-box">🏥</div>
+                        <div>
+                            <div class="kpi-val" data-count="370">0</div>
+                            <div class="kpi-label">Hospitals</div>
+                        </div>
+                        <div class="kpi-spark spark-blue" id="sp1"></div>
+                    </div>
+                    <div class="kpi-card kpi-green">
+                        <div class="kpi-icon-box">🛏️</div>
+                        <div>
+                            <div class="kpi-val" data-count="12400">0</div>
+                            <div class="kpi-label">Total Beds</div>
+                        </div>
+                        <div class="kpi-spark spark-green" id="sp2"></div>
+                    </div>
+                    <div class="kpi-card kpi-red">
+                        <div class="kpi-icon-box">🚨</div>
+                        <div>
+                            <div class="kpi-val" data-count="12">0</div>
+                            <div class="kpi-label">Active SOS</div>
+                        </div>
+                        <div class="kpi-spark spark-red" id="sp3"></div>
+                    </div>
+                    <div class="kpi-card kpi-yellow">
+                        <div class="kpi-icon-box">🚑</div>
+                        <div>
+                            <div class="kpi-val" data-count="5200">0</div>
+                            <div class="kpi-label">Ambulances</div>
+                        </div>
+                        <div class="kpi-spark spark-yellow" id="sp4"></div>
+                    </div>
+                    <div class="kpi-card kpi-purple">
+                        <div class="kpi-icon-box">💧</div>
+                        <div>
+                            <div class="kpi-val" data-count="98600">0</div>
+                            <div class="kpi-label">Blood Donors</div>
+                        </div>
+                        <div class="kpi-spark spark-purple" id="sp5"></div>
+                    </div>
+                    <div class="kpi-card kpi-cyan">
+                        <div class="kpi-icon-box">👤</div>
+                        <div>
+                            <div class="kpi-val" data-count="1240000">0</div>
+                            <div class="kpi-label">Registered Users</div>
+                        </div>
+                        <div class="kpi-spark spark-cyan" id="sp6"></div>
+                    </div>
+                    <div class="kpi-card kpi-green">
+                        <div class="kpi-icon-box">🤝</div>
+                        <div>
+                            <div class="kpi-val" data-count="24000">0</div>
+                            <div class="kpi-label">Volunteers</div>
+                        </div>
+                        <div class="kpi-spark spark-green" id="sp7"></div>
+                    </div>
+                    <div class="kpi-card kpi-blue">
+                        <div class="kpi-icon-box">📡</div>
+                        <div>
+                            <div class="kpi-val">99.98%</div>
+                            <div class="kpi-label">System Uptime</div>
+                        </div>
+                        <div class="kpi-spark spark-blue" id="sp8"></div>
+                    </div>
+                </div>
+
+                <!-- CHARTS ROW -->
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <div class="chart-title">Emergency Requests – Last 14 Days</div>
+                        <canvas id="reqChart" height="170"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-title">Portal Usage Distribution</div>
+                        <canvas id="usageChart" height="170"></canvas>
+                        <div class="pie-legend" id="usageLegend"></div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM ROW -->
+                <div class="two-col">
+                    <!-- Live Emergency Feed -->
+                    <div class="table-card">
+                        <div class="table-header">
+                            <span>Live Emergency Feed</span>
+                            <span class="tag-live"><span class="live-dot"></span> Live</span>
+                        </div>
+                        <div id="liveFeed"></div>
+                    </div>
+                    <!-- Hospital Capacity Snapshot -->
+                    <div class="table-card">
+                        <div class="table-header"><span>Hospital Capacity Snapshot</span></div>
+                        <table class="data-table" id="hosSnap">
+                            <thead>
+                                <tr>
+                                    <th>Hospital</th>
+                                    <th>City</th>
+                                    <th>Beds</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="hosSnapBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========= ANALYTICS ========= -->
+            <section id="sec-analytics" class="section">
+                <div class="section-top-bar">
+                    <h2>Platform Analytics</h2>
+                    <div style="display:flex;gap:8px">
+                        <button class="pill active" onclick="setPeriod(this,'7d')">7D</button>
+                        <button class="pill" onclick="setPeriod(this,'30d')">30D</button>
+                        <button class="pill" onclick="setPeriod(this,'90d')">90D</button>
+                    </div>
+                </div>
+                <div class="analytics-kpi">
+                    <div class="an-card">
+                        <div class="an-num">4,821</div>
+                        <div class="an-label">SOS Events (30d)</div>
+                        <div class="an-trend up">↑ 12%</div>
+                    </div>
+                    <div class="an-card">
+                        <div class="an-num">98.4%</div>
+                        <div class="an-label">Response Rate</div>
+                        <div class="an-trend up">↑ 2%</div>
+                    </div>
+                    <div class="an-card">
+                        <div class="an-num">4.2 min</div>
+                        <div class="an-label">Avg Ambulance ETA</div>
+                        <div class="an-trend down">↓ 0.3m</div>
+                    </div>
+                    <div class="an-card">
+                        <div class="an-num">31,200</div>
+                        <div class="an-label">Blood Requests (30d)</div>
+                        <div class="an-trend up">↑ 8%</div>
+                    </div>
+                    <div class="an-card">
+                        <div class="an-num">94.7%</div>
+                        <div class="an-label">Donor Match Rate</div>
+                        <div class="an-trend up">↑ 1.5%</div>
+                    </div>
+                    <div class="an-card">
+                        <div class="an-num">₹0</div>
+                        <div class="an-label">Cost to User</div>
+                        <div class="an-trend neutral">Free</div>
+                    </div>
+                </div>
+                <div class="charts-row" style="margin-top:24px">
+                    <div class="chart-card">
+                        <div class="chart-title">SOS Events by State</div><canvas id="stateChart" height="200"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-title">Request Types Breakdown</div><canvas id="typeChart"
+                            height="200"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card" style="margin-top:20px">
+                    <div class="chart-title">Daily Active Users – Last 30 Days</div><canvas id="dauChart"
+                        height="140"></canvas>
+                </div>
+            </section>
+
+            <!-- ========= ALL HOSPITALS ========= -->
+            <section id="sec-hospitals" class="section">
+                <div class="section-top-bar">
+                    <h2>All Hospitals</h2>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap">
+                        <input type="text" class="search-input-sm" placeholder="🔍 Search hospitals…"
+                            oninput="filterHospitals(this.value)" />
+                        <button class="btn-primary sm">+ Add Hospital</button>
+                    </div>
+                </div>
+                <div class="filter-pills-sm">
+                    <button class="pill active" onclick="filterHospStatus(this,'all')">All</button>
+                    <button class="pill" onclick="filterHospStatus(this,'available')">✅ Available</button>
+                    <button class="pill" onclick="filterHospStatus(this,'limited')">🟡 Limited</button>
+                    <button class="pill" onclick="filterHospStatus(this,'full')">🔴 Full</button>
+                </div>
+                <div class="table-card">
+                    <table class="data-table" id="allHospTable">
+                        <thead>
+                            <tr>
+                                <th>Hospital Name</th>
+                                <th>City</th>
+                                <th>Beds Free</th>
+                                <th>ICU</th>
+                                <th>Oxygen</th>
+                                <th>Ventilators</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allHospBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========= USERS ========= -->
+            <section id="sec-users" class="section">
+                <div class="section-top-bar">
+                    <h2>User Management</h2>
+                    <div style="display:flex;gap:10px">
+                        <input type="text" class="search-input-sm" placeholder="🔍 Search users…" />
+                        <button class="btn-primary sm">Export CSV</button>
+                    </div>
+                </div>
+                <div class="analytics-kpi" style="margin-bottom:24px">
+                    <div class="an-card">
+                        <div class="an-num">1,240,000</div>
+                        <div class="an-label">Total Registered</div>
+                    </div>
+                    <div class="an-card">
+                        <div class="an-num">84,320</div>
+                        <div class="an-label">Active Today</div>
+                    </div>
+                    <div class="an-card">
+                        <div class="an-num">12,400</div>
+                        <div class="an-label">New This Month</div>
+                    </div>
+                    <div class="an-card">
+                        <div class="an-num">3.2%</div>
+                        <div class="an-label">Churn Rate</div>
+                    </div>
+                </div>
+                <div class="table-card">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>City</th>
+                                <th>Blood Group</th>
+                                <th>SOS Count</th>
+                                <th>Joined</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ========= EMERGENCY REQUESTS ========= -->
+            <section id="sec-requests" class="section">
+                <div class="section-top-bar">
+                    <h2>All Emergency Requests</h2>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <button class="pill active" onclick="filterReqAdmin(this,'all')">All</button>
+                        <button class="pill" onclick="filterReqAdmin(this,'sos')">SOS</button>
+                        <button class="pill" onclick="filterReqAdmin(this,'blood')">Blood</button>
+                        <button class="pill" onclick="filterReqAdmin(this,'ambulance')">Ambulance</button>
+                        <button class="pill" onclick="filterReqAdmin(this,'bed')">Bed</button>
+                    </div>
+                </div>
+                <div id="adminReqList"></div>
+            </section>
+
+            <!-- ========= AMBULANCES ========= -->
+            <section id="sec-ambulances" class="section">
+                <div class="section-top-bar">
+                    <h2>Ambulance Network</h2><button class="btn-primary sm">+ Register Unit</button>
+                </div>
+                <div class="analytics-kpi" style="margin-bottom:24px">
+                    <div class="an-card">
+                        <div class="an-num">5,200</div>
+                        <div class="an-label">Total Units</div>
+                    </div>
+                    <div class="an-card">
+                        <div class="an-num" style="color:var(--green)">3,812</div>
+                        <div class="an-label">Available</div>
+                    </div>
+                    <div class="an-card">
+                        <div class="an-num" style="color:var(--yellow)">1,104</div>
+                        <div class="an-label">En Route</div>
+                    </div>
+                    <div class="an-card">
+                        <div class="an-num" style="color:var(--red)">284</div>
+                        <div class="an-label">Maintenance</div>
+                    </div>
+                </div>
+                <div class="grid-3" id="ambNetGrid"></div>
+            </section>
+
+            <!-- ========= DONORS ========= -->
+            <section id="sec-donors" class="section">
+                <div class="section-top-bar">
+                    <h2>Blood Donor Network</h2>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap" id="bloodPills">
+                        <button class="pill active" onclick="filterDonor(this,'all')">All</button>
+                        <button class="pill" onclick="filterDonor(this,'A+')">A+</button>
+                        <button class="pill" onclick="filterDonor(this,'A−')">A−</button>
+                        <button class="pill" onclick="filterDonor(this,'B+')">B+</button>
+                        <button class="pill" onclick="filterDonor(this,'B−')">B−</button>
+                        <button class="pill" onclick="filterDonor(this,'AB+')">AB+</button>
+                        <button class="pill" onclick="filterDonor(this,'AB−')">AB−</button>
+                        <button class="pill" onclick="filterDonor(this,'O+')">O+</button>
+                        <button class="pill" onclick="filterDonor(this,'O−')">O−</button>
+                    </div>
+                </div>
+                <div class="analytics-kpi" style="margin-bottom:24px">
+                    <div class="an-card">
+                        <div class="an-num">98,600</div>
+                        <div class="an-label">Total Donors</div>
+                    </div>
+                    <div class="an-card">
+                        <div class="an-num" style="color:var(--green)">71,200</div>
+                        <div class="an-label">Available Now</div>
+                    </div>
+                    <div class="an-card">
+                        <div class="an-num">4.2 km</div>
+                        <div class="an-label">Avg Response Dist.</div>
+                    </div>
+                    <div class="an-card">
+                        <div class="an-num">94.7%</div>
+                        <div class="an-label">Match Rate</div>
+                    </div>
+                </div>
+                <div class="grid-auto" id="donorAdminGrid"></div>
+            </section>
+
+            <!-- ========= VOLUNTEERS ========= -->
+            <section id="sec-volunteers" class="section">
+                <div class="section-top-bar">
+                    <h2>Volunteer & Influencer Network</h2><button class="btn-primary sm">+ Add Volunteer</button>
+                </div>
+                <div class="analytics-kpi" style="margin-bottom:24px">
+                    <div class="an-card">
+                        <div class="an-num">24,000</div>
+                        <div class="an-label">Total Volunteers</div>
+                    </div>
+                    <div class="an-card">
+                        <div class="an-num">8,400</div>
+                        <div class="an-label">Influencers</div>
+                    </div>
+                    <div class="an-card">
+                        <div class="an-num">15,600</div>
+                        <div class="an-label">Field Workers</div>
+                    </div>
+                    <div class="an-card">
+                        <div class="an-num">2.8M</div>
+                        <div class="an-label">Total Reach</div>
+                    </div>
+                </div>
+                <div class="grid-auto" id="volAdminGrid"></div>
+            </section>
+
+            <!-- ========= GOVERNMENT ========= -->
+            <section id="sec-gov" class="section">
+                <div class="section-top-bar">
+                    <h2>Government Emergency Dashboard</h2>
+                </div>
+                <div class="analytics-kpi" style="margin-bottom:24px">
+                    <div class="an-card">
+                        <div class="an-num">28</div>
+                        <div class="an-label">States Covered</div>
+                    </div>
+                    <div class="an-card">
+                        <div class="an-num">742</div>
+                        <div class="an-label">Districts Active</div>
+                    </div>
+                    <div class="an-card">
+                        <div class="an-num">3</div>
+                        <div class="an-label">High Alert Zones</div>
+                    </div>
+                    <div class="an-card">
+                        <div class="an-num">₹8.4Cr</div>
+                        <div class="an-label">Resources Deployed</div>
+                    </div>
+                </div>
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <div class="chart-title">State-wise Emergency Index</div><canvas id="govBarChart"
+                            height="220"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-title">Resource Allocation by Sector</div><canvas id="govPieChart"
+                            height="220"></canvas>
+                        <div class="pie-legend" id="govPieLeg"></div>
+                    </div>
+                </div>
+                <div class="table-card" style="margin-top:20px">
+                    <div class="table-header"><span>High-Alert Zones</span><span class="tag-live"><span
+                                class="live-dot"></span> Live Monitor</span></div>
+                    <div id="alertZones"></div>
+                </div>
+            </section>
+
+            <!-- ========= ZONE MAP ========= -->
+            <section id="sec-zones" class="section">
+                <div class="section-top-bar">
+                    <h2>Zone Coverage Map</h2>
+                </div>
+                <div class="map-container-admin">
+                    <div class="map-legend-admin">
+                        <span class="legend-item green">● High Coverage</span>
+                        <span class="legend-item yellow">● Partial</span>
+                        <span class="legend-item red">● Low / Alert</span>
+                    </div>
+                    <div class="zone-map-grid" id="zoneGrid"></div>
+                </div>
+            </section>
+
+            <!-- ========= LOGS ========= -->
+            <section id="sec-logs" class="section">
+                <div class="section-top-bar">
+                    <h2>System Logs</h2>
+                    <div style="display:flex;gap:8px">
+                        <button class="pill active" onclick="filterLog(this,'all')">All</button>
+                        <button class="pill" onclick="filterLog(this,'error')">Errors</button>
+                        <button class="pill" onclick="filterLog(this,'warn')">Warnings</button>
+                        <button class="pill" onclick="filterLog(this,'info')">Info</button>
+                    </div>
+                </div>
+                <div class="table-card" id="logContainer"></div>
+            </section>
+
+            <!-- ========= SETTINGS ========= -->
+            <section id="sec-settings" class="section">
+                <div class="section-top-bar">
+                    <h2>System Settings</h2>
+                </div>
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h4>🔐 Authentication</h4>
+                        <p>Manage admin roles, permissions, and two-factor authentication.</p><button
+                            class="btn-primary sm">Manage</button>
+                    </div>
+                    <div class="settings-card">
+                        <h4>📡 API Keys</h4>
+                        <p>Generate and revoke API keys for hospital and partner integrations.</p><button
+                            class="btn-primary sm">View Keys</button>
+                    </div>
+                    <div class="settings-card">
+                        <h4>🔔 Notification Config</h4>
+                        <p>Configure SMS, email, and push alert thresholds across all portals.</p><button
+                            class="btn-primary sm">Configure</button>
+                    </div>
+                    <div class="settings-card">
+                        <h4>🗺️ Zone Rules</h4>
+                        <p>Set emergency escalation rules, zone boundaries, and alert triggers.</p><button
+                            class="btn-primary sm">Edit Rules</button>
+                    </div>
+                    <div class="settings-card">
+                        <h4>🏥 Hospital Onboarding</h4>
+                        <p>Review pending hospital registrations and verify credentials.</p><button
+                            class="btn-primary sm">Review (8)</button>
+                    </div>
+                    <div class="settings-card">
+                        <h4>📦 Data Export</h4>
+                        <p>Export system-wide data in CSV, JSON, or PDF reports.</p><button
+                            class="btn-primary sm">Export</button>
+                    </div>
+                    <div class="settings-card">
+                        <h4>⚡ System Health</h4>
+                        <div class="health-bars" id="healthBars"></div>
+                    </div>
+                    <div class="settings-card">
+                        <h4>🌐 Portal Links</h4>
+                        <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+                            <a href="../user-portal/index.html" class="portal-link-btn">👤 User Portal →</a>
+                            <a href="../hospital-portal/index.html" class="portal-link-btn">🏥 Hospital Portal →</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div><!-- /content -->
+    </div><!-- /main-wrap -->
+
+    <script src="main.js"></script>
+</body>
+
+</html>

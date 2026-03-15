@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LifeLine – Hospital Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-cross">✚</span>
+            <div>
+                <div class="logo-title">LifeLine</div>
+                <div class="logo-sub">Hospital Portal</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="dashboard" onclick="showSection('dashboard',this)">
+                <span class="nav-icon">📊</span><span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-section="beds" onclick="showSection('beds',this)">
+                <span class="nav-icon">🛏️</span><span>Bed Management</span>
+            </a>
+            <a href="#" class="nav-item" data-section="requests" onclick="showSection('requests',this)">
+                <span class="nav-icon">🚨</span><span>Incoming Requests</span>
+                <span class="nav-badge" id="requestsBadge">7</span>
+            </a>
+            <a href="#" class="nav-item" data-section="patients" onclick="showSection('patients',this)">
+                <span class="nav-icon">🧑‍🤝‍🧑</span><span>Patient Queue</span>
+            </a>
+            <a href="#" class="nav-item" data-section="resources" onclick="showSection('resources',this)">
+                <span class="nav-icon">🏗️</span><span>Resources</span>
+            </a>
+            <a href="#" class="nav-item" data-section="ambulances" onclick="showSection('ambulances',this)">
+                <span class="nav-icon">🚑</span><span>Ambulances</span>
+            </a>
+            <a href="#" class="nav-item" data-section="staff" onclick="showSection('staff',this)">
+                <span class="nav-icon">👨‍⚕️</span><span>Staff on Duty</span>
+            </a>
+            <a href="#" class="nav-item" data-section="blood" onclick="showSection('blood',this)">
+                <span class="nav-icon">💧</span><span>Blood Bank</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-status">
+            <span class="status-dot"></span>
+            <span>System Online</span>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrap">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+                <div class="topbar-title" id="topbarTitle">Dashboard</div>
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-time" id="topbarTime"></div>
+                <div class="alert-bell" title="Alerts">
+                    🔔<span class="bell-dot"></span>
+                </div>
+                <div class="hospital-info">
+                    <span class="hospital-name">AIIMS New Delhi</span>
+                    <span class="hospital-code">HID-0042</span>
+                </div>
+                <div class="user-chip">👨‍⚕️ Dr. Sharma</div>
+            </div>
+        </header>
+
+        <!-- SECTIONS CONTAINER -->
+        <div class="content">
+
+            <!-- ===== DASHBOARD ===== -->
+            <section id="section-dashboard" class="section active">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon green">🛏️</div>
+                        <div class="kpi-body">
+                            <div class="kpi-val" id="kpi-beds">148</div>
+                            <div class="kpi-label">Available Beds</div>
+                        </div>
+                        <div class="kpi-trend up">↑ 4%</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon blue">🫀</div>
+                        <div class="kpi-body">
+                            <div class="kpi-val" id="kpi-icu">22</div>
+                            <div class="kpi-label">ICU Beds Free</div>
+                        </div>
+                        <div class="kpi-trend down">↓ 2</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon red">🚨</div>
+                        <div class="kpi-body">
+                            <div class="kpi-val" id="kpi-req">7</div>
+                            <div class="kpi-label">Pending Requests</div>
+                        </div>
+                        <div class="kpi-trend red-t">Urgent</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon yellow">🚑</div>
+                        <div class="kpi-body">
+                            <div class="kpi-val">4</div>
+                            <div class="kpi-label">Ambulances Active</div>
+                        </div>
+                        <div class="kpi-trend up">↑ 1</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon purple">💧</div>
+                        <div class="kpi-body">
+                            <div class="kpi-val">380</div>
+                            <div class="kpi-label">Blood Units</div>
+                        </div>
+                        <div class="kpi-trend up">↑ 12</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon cyan">👨‍⚕️</div>
+                        <div class="kpi-body">
+                            <div class="kpi-val">47</div>
+                            <div class="kpi-label">Staff On Duty</div>
+                        </div>
+                        <div class="kpi-trend up">Full</div>
+                    </div>
+                </div>
+
+                <!-- CHARTS ROW -->
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <div class="chart-title">Bed Occupancy – Last 7 Days</div>
+                        <canvas id="occupancyChart" height="180"></canvas>
+                    </div>
+                    <div class="chart-card chart-card-sm">
+                        <div class="chart-title">Bed Status</div>
+                        <canvas id="pieChart" height="180"></canvas>
+                        <div class="pie-legend" id="pieLegend"></div>
+                    </div>
+                </div>
+
+                <!-- RECENT ACTIVITY -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <span>Recent Activity</span>
+                        <span class="tag-live"><span class="pulse-dot"></span> Live</span>
+                    </div>
+                    <div id="activityFeed"></div>
+                </div>
+            </section>
+
+            <!-- ===== BED MANAGEMENT ===== -->
+            <section id="section-beds" class="section">
+                <div class="section-top-bar">
+                    <h2>Bed Management</h2>
+                    <button class="btn-primary sm" onclick="ripple(event)">+ Add Beds</button>
+                </div>
+                <div class="ward-summary" id="wardSummary"></div>
+                <div class="bed-floor-grid" id="bedGrid"></div>
+            </section>
+
+            <!-- ===== INCOMING REQUESTS ===== -->
+            <section id="section-requests" class="section">
+                <div class="section-top-bar">
+                    <h2>Incoming Emergency Requests</h2>
+                    <div class="req-filter">
+                        <button class="pill active" onclick="filterReq(this,'all')">All</button>
+                        <button class="pill" onclick="filterReq(this,'icu')">ICU</button>
+                        <button class="pill" onclick="filterReq(this,'bed')">Bed</button>
+                        <button class="pill" onclick="filterReq(this,'ambulance')">Ambulance</button>
+                    </div>
+                </div>
+                <div id="requestsList"></div>
+            </section>
+
+            <!-- ===== PATIENT QUEUE ===== -->
+            <section id="section-patients" class="section">
+                <div class="section-top-bar">
+                    <h2>Patient Queue</h2>
+                    <button class="btn-primary sm" onclick="ripple(event)">+ Register Patient</button>
+                </div>
+                <div class="table-card">
+                    <table class="data-table" id="patientTable">
+                        <thead>
+                            <tr>
+                                <th>Token</th>
+                                <th>Patient Name</th>
+                                <th>Age</th>
+                                <th>Condition</th>
+                                <th>Ward</th>
+                                <th>Status</th>
+                                <th>Waiting</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patientBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ===== RESOURCES ===== -->
+            <section id="section-resources" class="section">
+                <div class="section-top-bar">
+                    <h2>Resource Inventory</h2>
+                </div>
+                <div class="resource-grid" id="resourceGrid"></div>
+            </section>
+
+            <!-- ===== AMBULANCES ===== -->
+            <section id="section-ambulances" class="section">
+                <div class="section-top-bar">
+                    <h2>Ambulance Fleet</h2>
+                    <button class="btn-primary sm" onclick="ripple(event)">Dispatch Unit</button>
+                </div>
+                <div class="ambulance-grid" id="ambulanceFleetGrid"></div>
+            </section>
+
+            <!-- ===== STAFF ===== -->
+            <section id="section-staff" class="section">
+                <div class="section-top-bar">
+                    <h2>Staff On Duty</h2>
+                </div>
+                <div class="staff-grid" id="staffGrid"></div>
+            </section>
+
+            <!-- ===== BLOOD BANK ===== -->
+            <section id="section-blood" class="section">
+                <div class="section-top-bar">
+                    <h2>Blood Bank Inventory</h2>
+                    <button class="btn-primary sm" onclick="ripple(event)">+ Record Donation</button>
+                </div>
+                <div class="blood-grid" id="bloodGrid"></div>
+            </section>
+
+        </div><!-- /content -->
+    </div><!-- /main-wrap -->
+
+    <script src="main.js"></script>
+</body>
+
+</html>

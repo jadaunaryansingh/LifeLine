@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>LifeLine – Influencer & Volunteer Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ALERT PANEL OVERLAY -->
+    <div class="alert-overlay" id="alertOverlay">
+        <div class="alert-panel" id="alertPanel">
+            <div class="alert-panel-header">
+                <span>🔴 Emergency Alerts</span>
+                <button onclick="closeAlerts()">✕</button>
+            </div>
+            <div id="alertPanelBody"></div>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-cross">✚</span>
+            <div>
+                <div class="logo-title">LifeLine</div>
+                <div class="logo-sub">Influencer & Volunteer Portal</div>
+            </div>
+        </div>
+
+        <div class="user-profile-mini">
+            <div class="upm-avatar">🌟</div>
+            <div>
+                <div class="upm-name">Aryan Jadaun</div>
+                <div class="upm-badge">✅ Verified Influencer</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" onclick="show('dashboard',this)">
+                <span class="nav-icon">🏠</span><span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" onclick="show('feed',this)">
+                <span class="nav-icon">🚨</span><span>Emergency Requests</span>
+                <span class="nav-badge" id="feedBadge">8</span>
+            </a>
+            <a href="#" class="nav-item" onclick="show('tasks',this)">
+                <span class="nav-icon">📋</span><span>Volunteer Tasks</span>
+                <span class="nav-count">12</span>
+            </a>
+            <a href="#" class="nav-item" onclick="show('amplify',this)">
+                <span class="nav-icon">📢</span><span>Amplify Requests</span>
+            </a>
+            <a href="#" class="nav-item" onclick="show('impact',this)">
+                <span class="nav-icon">📈</span><span>Impact Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" onclick="show('profile',this)">
+                <span class="nav-icon">👤</span><span>Profile & Leaderboard</span>
+            </a>
+        </nav>
+
+        <button class="alert-trigger-btn" onclick="openAlerts()">
+            <span class="pulse-ring-sm"></span>
+            🔔 <span>3 Urgent Alerts</span>
+        </button>
+
+        <div class="sidebar-status">
+            <span class="status-dot"></span>
+            <span>Network Active · 4,821 Requests Today</span>
+        </div>
+    </aside>
+
+    <!-- MAIN WRAP -->
+    <div class="main-wrap" id="mainWrap">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="sb-toggle" onclick="toggleSidebar()">☰</button>
+                <div class="topbar-title" id="topTitle">Dashboard</div>
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-time" id="clock"></div>
+                <div class="topbar-pill green-pill">🟢 Volunteer: Active</div>
+                <button class="sos-mini-btn" onclick="openAlerts()">🔴 3 Alerts</button>
+                <div class="user-chip">⭐ 2,847 pts</div>
+            </div>
+        </header>
+
+        <!-- TICKER -->
+        <div class="ticker-bar">
+            <span class="ticker-label">🔴 LIVE</span>
+            <div class="ticker-track" id="ticker"></div>
+        </div>
+
+        <div class="content">
+
+            <!-- ===== DASHBOARD ===== -->
+            <section id="sec-dashboard" class="section active">
+
+                <!-- WELCOME BANNER -->
+                <div class="welcome-banner">
+                    <div class="wb-left">
+                        <div class="wb-greeting">Good evening, Aryan! 🌟</div>
+                        <div class="wb-tagline">Your reach powers real-time emergency response. Keep amplifying — lives
+                            depend on it.</div>
+                        <div class="wb-actions">
+                            <button class="btn-primary"
+                                onclick="show('feed',document.querySelector('[onclick*=feed]'))">View Live
+                                Requests</button>
+                            <button class="btn-outline"
+                                onclick="show('amplify',document.querySelector('[onclick*=amplify]'))">📢 Amplify
+                                Now</button>
+                        </div>
+                    </div>
+                    <div class="wb-right">
+                        <div class="wb-stat-ring">
+                            <canvas id="ringCanvas" width="140" height="140"></canvas>
+                            <div class="ring-center">
+                                <div class="ring-num">94</div>
+                                <div class="ring-lbl">Impact Score</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUICK STATS -->
+                <div class="quick-stats">
+                    <div class="qs-card blue">
+                        <div class="qs-icon">📢</div>
+                        <div class="qs-val" data-count="247">0</div>
+                        <div class="qs-lbl">Requests Amplified</div>
+                        <div class="qs-trend up">↑ 18 today</div>
+                    </div>
+                    <div class="qs-card green">
+                        <div class="qs-icon">🩺</div>
+                        <div class="qs-val" data-count="83">0</div>
+                        <div class="qs-lbl">Patients Helped</div>
+                        <div class="qs-trend up">↑ 4 this week</div>
+                    </div>
+                    <div class="qs-card red">
+                        <div class="qs-icon">💧</div>
+                        <div class="qs-val" data-count="156">0</div>
+                        <div class="qs-lbl">Donors Connected</div>
+                        <div class="qs-trend up">↑ 22 this month</div>
+                    </div>
+                    <div class="qs-card purple">
+                        <div class="qs-icon">🏥</div>
+                        <div class="qs-val" data-count="41">0</div>
+                        <div class="qs-lbl">Hospitals Contacted</div>
+                        <div class="qs-trend up">↑ 3 today</div>
+                    </div>
+                </div>
+
+                <!-- ACTIVE TASKS PREVIEW + URGENT REQUESTS -->
+                <div class="two-col">
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <span>🚨 Urgent Requests Near You</span>
+                            <a href="#" onclick="show('feed',document.querySelector('[onclick*=feed]'))"
+                                class="see-all">See all →</a>
+                        </div>
+                        <div id="dashMiniReqs"></div>
+                    </div>
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <span>📋 Your Active Tasks</span>
+                            <a href="#" onclick="show('tasks',document.querySelector('[onclick*=tasks]'))"
+                                class="see-all">See all →</a>
+                        </div>
+                        <div id="dashMiniTasks"></div>
+                    </div>
+                </div>
+
+                <!-- IMPACT CHART PREVIEW -->
+                <div class="chart-card" style="margin-top:20px">
+                    <div class="chart-title">Your Amplification Activity – Last 30 Days</div>
+                    <canvas id="activityChart" height="120"></canvas>
+                </div>
+            </section>
+
+            <!-- ===== EMERGENCY REQUEST FEED ===== -->
+            <section id="sec-feed" class="section">
+                <div class="section-top-bar">
+                    <h2>Emergency Request Feed</h2>
+                    <div class="filter-row">
+                        <button class="pill active" onclick="filterFeed(this,'all')">All</button>
+                        <button class="pill" onclick="filterFeed(this,'icu')">🫀 ICU</button>
+                        <button class="pill" onclick="filterFeed(this,'blood')">💧 Blood</button>
+                        <button class="pill" onclick="filterFeed(this,'ambulance')">🚑 Ambulance</button>
+                        <button class="pill" onclick="filterFeed(this,'bed')">🛏️ Bed</button>
+                    </div>
+                </div>
+                <div id="reqFeedGrid"></div>
+            </section>
+
+            <!-- ===== VOLUNTEER TASKS ===== -->
+            <section id="sec-tasks" class="section">
+                <div class="section-top-bar">
+                    <h2>Volunteer Task Board</h2>
+                    <div class="filter-row">
+                        <button class="pill active" onclick="filterTask(this,'all')">All</button>
+                        <button class="pill" onclick="filterTask(this,'open')">🟢 Open</button>
+                        <button class="pill" onclick="filterTask(this,'accepted')">🟡 Accepted</button>
+                        <button class="pill" onclick="filterTask(this,'done')">✅ Done</button>
+                    </div>
+                </div>
+                <div class="task-board" id="taskBoard"></div>
+            </section>
+
+            <!-- ===== AMPLIFY REQUESTS ===== -->
+            <section id="sec-amplify" class="section">
+                <div class="section-top-bar">
+                    <h2>Amplify Emergency Requests</h2>
+                </div>
+
+                <div class="amplify-hero">
+                    <div class="ah-icon">📢</div>
+                    <div class="ah-text">
+                        <h3>Spread the Word, Save a Life</h3>
+                        <p>Share emergency cases on your social media. One post from you could connect thousands of
+                            people to someone in need.</p>
+                    </div>
+                    <div class="ah-reach">
+                        <div class="ah-reach-num">2.8M</div>
+                        <div class="ah-reach-lbl">Your Combined Reach</div>
+                    </div>
+                </div>
+
+                <div id="amplifyGrid"></div>
+            </section>
+
+            <!-- ===== IMPACT DASHBOARD ===== -->
+            <section id="sec-impact" class="section">
+                <div class="section-top-bar">
+                    <h2>Your Impact Dashboard</h2>
+                </div>
+
+                <div class="impact-kpi-grid">
+                    <div class="impact-kpi-card blue">
+                        <div class="ikpi-icon">📢</div>
+                        <div class="ikpi-val" data-count="247">0</div>
+                        <div class="ikpi-lbl">Requests Amplified</div>
+                        <div class="ikpi-bar">
+                            <div class="ikpi-fill blue-fill" style="width:82%"></div>
+                        </div>
+                    </div>
+                    <div class="impact-kpi-card green">
+                        <div class="ikpi-icon">🩺</div>
+                        <div class="ikpi-val" data-count="83">0</div>
+                        <div class="ikpi-lbl">Patients Helped</div>
+                        <div class="ikpi-bar">
+                            <div class="ikpi-fill green-fill" style="width:55%"></div>
+                        </div>
+                    </div>
+                    <div class="impact-kpi-card red">
+                        <div class="ikpi-icon">💧</div>
+                        <div class="ikpi-val" data-count="156">0</div>
+                        <div class="ikpi-lbl">Donors Connected</div>
+                        <div class="ikpi-bar">
+                            <div class="ikpi-fill red-fill" style="width:70%"></div>
+                        </div>
+                    </div>
+                    <div class="impact-kpi-card purple">
+                        <div class="ikpi-icon">🏥</div>
+                        <div class="ikpi-val" data-count="41">0</div>
+                        <div class="ikpi-lbl">Hospitals Contacted</div>
+                        <div class="ikpi-bar">
+                            <div class="ikpi-fill purple-fill" style="width:40%"></div>
+                        </div>
+                    </div>
+                    <div class="impact-kpi-card yellow">
+                        <div class="ikpi-icon">✅</div>
+                        <div class="ikpi-val" data-count="38">0</div>
+                        <div class="ikpi-lbl">Tasks Completed</div>
+                        <div class="ikpi-bar">
+                            <div class="ikpi-fill yellow-fill" style="width:63%"></div>
+                        </div>
+                    </div>
+                    <div class="impact-kpi-card cyan">
+                        <div class="ikpi-icon">📣</div>
+                        <div class="ikpi-val">2.8M</div>
+                        <div class="ikpi-lbl">Total Reach Generated</div>
+                        <div class="ikpi-bar">
+                            <div class="ikpi-fill cyan-fill" style="width:90%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-row" style="margin-top:24px">
+                    <div class="chart-card">
+                        <div class="chart-title">Impact by Request Type</div>
+                        <canvas id="impactBarChart" height="200"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-title">Monthly Growth</div>
+                        <canvas id="growthChart" height="200"></canvas>
+                    </div>
+                </div>
+
+                <!-- BADGES -->
+                <div class="chart-card" style="margin-top:20px">
+                    <div class="chart-title">Your Badges</div>
+                    <div class="badge-grid" id="badgeGrid"></div>
+                </div>
+            </section>
+
+            <!-- ===== PROFILE & LEADERBOARD ===== -->
+            <section id="sec-profile" class="section">
+
+                <div class="profile-two-col">
+                    <!-- PROFILE CARD -->
+                    <div class="profile-main-card">
+                        <div class="profile-bg-glow"></div>
+                        <div class="profile-avatar-wrap">
+                            <div class="profile-avatar">🌟</div>
+                            <div class="verified-badge-big">✅ Verified</div>
+                        </div>
+                        <h2 class="profile-name">Aryan Jadaun</h2>
+                        <div class="profile-role">Social Influencer & Healthcare Volunteer</div>
+                        <div class="profile-org">📍 Delhi, India &nbsp;·&nbsp; 🏢 LifeLine Foundation</div>
+                        <div class="profile-stats">
+                            <div class="ps-item">
+                                <div class="ps-num">2.8M</div>
+                                <div class="ps-lbl">Reach</div>
+                            </div>
+                            <div class="ps-divider"></div>
+                            <div class="ps-item">
+                                <div class="ps-num">247</div>
+                                <div class="ps-lbl">Amplified</div>
+                            </div>
+                            <div class="ps-divider"></div>
+                            <div class="ps-item">
+                                <div class="ps-num">83</div>
+                                <div class="ps-lbl">Helped</div>
+                            </div>
+                        </div>
+                        <div class="contribution-score">
+                            <div class="cs-label">Contribution Score</div>
+                            <div class="cs-bar-wrap">
+                                <div class="cs-bar">
+                                    <div class="cs-fill" id="csFill"></div>
+                                </div>
+                                <div class="cs-num">2,847 / 5,000</div>
+                            </div>
+                            <div class="cs-rank">🏆 Rank: <strong>#7</strong> in Delhi</div>
+                        </div>
+                        <div class="profile-platforms">
+                            <span class="plat twitter">𝕏 Twitter</span>
+                            <span class="plat instagram">📸 Instagram</span>
+                            <span class="plat whatsapp">💬 WhatsApp</span>
+                            <span class="plat youtube">▶️ YouTube</span>
+                        </div>
+                    </div>
+
+                    <!-- LEADERBOARD -->
+                    <div class="panel-card leaderboard-panel">
+                        <div class="panel-header"><span>🏆 Top Contributors – This Month</span></div>
+                        <div id="leaderboard"></div>
+                    </div>
+                </div>
+
+                <!-- RECENT ACTIVITY -->
+                <div class="panel-card" style="margin-top:20px">
+                    <div class="panel-header"><span>📅 Your Recent Activity</span></div>
+                    <div id="recentActivity"></div>
+                </div>
+
+            </section>
+
+        </div><!-- /content -->
+    </div><!-- /main-wrap -->
+
+    <!-- SHARE MODAL -->
+    <div class="modal-overlay" id="shareModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span>📢 Share This Emergency</span>
+                <button onclick="closeModal('shareModal')">✕</button>
+            </div>
+            <div class="modal-req-preview" id="sharePreview"></div>
+            <div class="share-platforms">
+                <button class="share-btn twitter" onclick="simulateShare('Twitter')"><span>𝕏</span> Share on
+                    Twitter</button>
+                <button class="share-btn instagram" onclick="simulateShare('Instagram')"><span>📸</span> Share on
+                    Instagram</button>
+                <button class="share-btn whatsapp" onclick="simulateShare('WhatsApp')"><span>💬</span> Share on
+                    WhatsApp</button>
+                <button class="share-btn link" onclick="copyLink()"><span>🔗</span> Copy Shareable Link</button>
+            </div>
+            <div class="share-toast" id="shareToast"></div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
